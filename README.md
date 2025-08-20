@@ -134,15 +134,75 @@ LOG_LEVEL=debug
 2. Implemente seu middleware
 3. Use nas rotas que precisarem
 
+## 🐳 Docker
+
+### Executar com Docker
+
+1. **Usando Docker Compose (Recomendado):**
+   ```bash
+   # Iniciar todos os serviços
+   docker-compose up -d
+   
+   # Ver logs
+   docker-compose logs -f api-goodwe
+   
+   # Parar serviços
+   docker-compose down
+   ```
+
+2. **Usando scripts automatizados:**
+   
+   **Linux/Mac:**
+   ```bash
+   chmod +x docker-scripts/start.sh
+   ./docker-scripts/start.sh
+   ```
+   
+   **Windows:**
+   ```cmd
+   docker-scripts\start.bat
+   ```
+
+3. **Build manual:**
+   ```bash
+   # Build da imagem
+   docker build -t api-goodwe .
+   
+   # Executar container
+   docker run -p 3000:3000 --env-file .env.docker api-goodwe
+   ```
+
+### Serviços Incluídos
+
+- **api-goodwe**: Aplicação Node.js principal (porta 3000)
+- **postgres**: Banco de dados PostgreSQL (porta 5432)
+- **redis**: Cache Redis (porta 6379)
+- **nginx**: Proxy reverso com rate limiting (porta 80)
+
+### Volumes e Persistência
+
+- `postgres_data`: Dados do PostgreSQL
+- `redis_data`: Dados do Redis
+- `./scr/data`: Arquivos Excel (montado no container)
+- `./logs`: Logs da aplicação
+
+### Configurações Docker
+
+- **Dockerfile**: Imagem otimizada com Node.js Alpine
+- **docker-compose.yml**: Orquestração completa
+- **.dockerignore**: Otimização do build
+- **.env.docker**: Variáveis para ambiente Docker
+
 ## 📝 Próximos Passos
 
 - [ ] Implementar autenticação JWT
-- [ ] Adicionar conexão com banco de dados
+- [ ] Conectar com banco PostgreSQL
 - [ ] Implementar validação de dados
 - [ ] Adicionar testes unitários
 - [ ] Documentação com Swagger
-- [ ] Implementar rate limiting
+- [ ] Implementar cache Redis
 - [ ] Adicionar logs estruturados
+- [ ] Monitoramento com Prometheus
 
 ## 🤝 Contribuição
 
