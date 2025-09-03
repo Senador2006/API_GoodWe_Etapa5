@@ -15,10 +15,14 @@ app.use(express.json()); // Parse JSON
 app.use(express.urlencoded({ extended: true })); // Parse URL-encoded
 
 // Importar rotas
-const excelRoutes = require('./routes/excel');
+const dataRoutes = require('./routes/data');
+const analyticsRoutes = require('./routes/analytics');
+const searchRoutes = require('./routes/search');
 
 // Usar rotas
-app.use('/excel', excelRoutes);
+app.use('/data', dataRoutes);
+app.use('/analytics', analyticsRoutes);
+app.use('/search', searchRoutes);
 
 // Rota de teste
 app.get('/', (req, res) => {
@@ -29,10 +33,12 @@ app.get('/', (req, res) => {
     availableEndpoints: {
       'GET /': 'Esta página',
       'GET /health': 'Health check',
-      'GET /excel': 'Informações do conversor Excel',
-      'GET /excel/convert': 'Converter arquivo Potência Vegetal',
-      'POST /excel/upload': 'Upload e conversão de Excel',
-      'GET /excel/files': 'Listar arquivos Excel'
+      'GET /data': 'Acesso aos dados da GoodWe',
+      'GET /data/info': 'Informações sobre endpoints de dados',
+      'GET /analytics': 'Análises e estatísticas',
+      'GET /analytics/info': 'Informações sobre endpoints de análise',
+      'GET /search': 'Busca avançada e filtros',
+      'GET /search/info': 'Informações sobre endpoints de busca'
     }
   });
 });
