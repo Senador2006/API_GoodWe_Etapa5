@@ -1,5 +1,5 @@
 # Use a imagem oficial do Node.js como base
-FROM node:18-alpine
+FROM node:24-alpine
 
 # Definir variáveis de ambiente
 ENV NODE_ENV=production
